@@ -1,0 +1,8 @@
+{
+  "name": "mini-cafe-gelado",
+  "private": true,
+  "description": "Mini projeto de estudo para testar a Fábrica Lab de ponta a ponta.",
+  "scripts": {
+    "test": "node --test"
+  }
+}
