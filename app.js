@@ -1,6 +1,18 @@
 (function () {
   var list = document.getElementById("menu-list");
-  if (list) {
-    list.innerHTML = renderMenu(MENU);
+  var search = document.getElementById("menu-search");
+  if (!list) {
+    return;
   }
+
+  function render() {
+    var query = search ? search.value : "";
+    list.innerHTML = renderMenu(filterMenuByName(MENU, query));
+  }
+
+  if (search) {
+    search.addEventListener("input", render);
+  }
+
+  render();
 })();

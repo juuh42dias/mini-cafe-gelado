@@ -1,6 +1,12 @@
 const test = require("node:test");
 const assert = require("node:assert/strict");
-const { MENU, formatPrice, renderMenu } = require("../menu.js");
+const {
+  MENU,
+  EMPTY_MENU_MESSAGE,
+  filterMenuByName,
+  formatPrice,
+  renderMenu
+} = require("../menu.js");
 
 test("formata preço em reais com duas casas", () => {
   assert.equal(formatPrice(900), "R$ 9,00");
@@ -17,4 +23,31 @@ test("renderiza um item do cardápio com nome e preço", () => {
   assert.match(html, /Café gelado clássico/);
   assert.match(html, /R\$ 9,00/);
   assert.match(html, /menu-item/);
+});
+
+test("filtra itens pelo nome sem diferenciar maiúsculas/minúsculas", () => {
+  const cafés = filterMenuByName(MENU, "CAFÉ");
+  assert.equal(cafés.length, 2);
+  cafés.forEach((item) => assert.match(item.name, /Café/i));
+
+  const caramelo = filterMenuByName(MENU, "cArAmElO");
+  assert.equal(caramelo.length, 1);
+  assert.equal(caramelo[0].id, "gelado-caramelo");
+});
+
+test("busca vazia ou só com espaços mantém todos os itens", () => {
+  assert.equal(filterMenuByName(MENU, "").length, MENU.length);
+  assert.equal(filterMenuByName(MENU, "   ").length, MENU.length);
+  assert.equal(filterMenuByName(MENU, undefined).length, MENU.length);
+});
+
+test("busca sem correspondência retorna lista vazia", () => {
+  assert.deepEqual(filterMenuByName(MENU, "pizza"), []);
+});
+
+test("renderiza mensagem de estado vazio quando nenhum item é encontrado", () => {
+  const html = renderMenu(filterMenuByName(MENU, "pizza"));
+  assert.equal(EMPTY_MENU_MESSAGE, "Nenhum item encontrado");
+  assert.match(html, /Nenhum item encontrado/);
+  assert.doesNotMatch(html, /menu-item/);
 });

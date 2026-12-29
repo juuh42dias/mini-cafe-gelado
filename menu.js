@@ -37,7 +37,22 @@ function formatPrice(cents) {
   return "R$ " + (cents / 100).toFixed(2).replace(".", ",");
 }
 
+function filterMenuByName(items, query) {
+  var normalized = String(query || "").trim().toLowerCase();
+  if (!normalized) {
+    return items.slice();
+  }
+  return items.filter(function (item) {
+    return item.name.toLowerCase().indexOf(normalized) !== -1;
+  });
+}
+
+var EMPTY_MENU_MESSAGE = "Nenhum item encontrado";
+
 function renderMenu(items) {
+  if (items.length === 0) {
+    return '<li class="menu-empty">' + EMPTY_MENU_MESSAGE + "</li>";
+  }
   return items
     .map(function (item) {
       return (
@@ -54,5 +69,11 @@ function renderMenu(items) {
 }
 
 if (typeof module !== "undefined" && module.exports) {
-  module.exports = { MENU, formatPrice, renderMenu };
+  module.exports = {
+    MENU,
+    EMPTY_MENU_MESSAGE,
+    filterMenuByName,
+    formatPrice,
+    renderMenu
+  };
 }
