@@ -45,6 +45,24 @@ test("busca sem correspondência retorna lista vazia", () => {
   assert.deepEqual(filterMenuByName(MENU, "pizza"), []);
 });
 
+test("exibe selo 'Mais pedido' somente nos itens destacados", () => {
+  const html = renderMenu(MENU);
+  const cards = html.split('<li class="menu-item">').slice(1);
+  assert.equal(cards.length, MENU.length);
+
+  MENU.forEach((item, index) => {
+    const card = cards[index];
+    assert.ok(card.includes("<h3>" + item.name + "</h3>"));
+    assert.ok(card.includes("<p>" + item.description + "</p>"));
+    assert.ok(card.includes('<span class="menu-price">' + formatPrice(item.priceCents) + "</span>"));
+    if (item.featured) {
+      assert.match(card, />Mais pedido</);
+    } else {
+      assert.doesNotMatch(card, />Mais pedido</);
+    }
+  });
+});
+
 test("renderiza mensagem de estado vazio quando nenhum item é encontrado", () => {
   const html = renderMenu(filterMenuByName(MENU, "pizza"));
   assert.equal(EMPTY_MENU_MESSAGE, "Nenhum item encontrado");
