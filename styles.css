@@ -152,6 +152,19 @@ main { max-width: 980px; margin: 0 auto; padding: 0 20px 40px; }
   background: var(--card);
 }
 
+.menu-badge {
+  display: inline-block;
+  margin-bottom: 6px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: var(--accent);
+  color: #fff;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
 .menu-item h3 { margin: 0 0 4px; font-size: 16px; }
 
 .menu-item p { margin: 0; color: var(--muted); font-size: 14px; }

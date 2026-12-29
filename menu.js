@@ -58,6 +58,7 @@ function renderMenu(items) {
       return (
         '<li class="menu-item">' +
           '<div class="menu-item-info">' +
+            (item.featured ? '<span class="menu-badge">Mais pedido</span>' : "") +
             "<h3>" + item.name + "</h3>" +
             "<p>" + item.description + "</p>" +
           "</div>" +
